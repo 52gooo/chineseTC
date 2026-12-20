@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用一份轻量阅读计划、声音与诗笺记录，让古典诗词进入日常。">
+  <title>诗笺与共读｜诗间</title>
+  <link rel="stylesheet" href="css/style.css">
+	<script src="js/poems-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">诗</span><span>诗间<small>一页一山河</small></span></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html">首页</a><a href="poems.html">诗词赏析</a><a href="reading.html" aria-current="page">诗笺与共读</a>
+      </nav>
+      <span class="nav-note">把喜欢的句子留下</span>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-banner">
+      <div class="wrap page-intro">
+        <p class="eyebrow">A SMALL POETRY RITUAL</p>
+        <h1>给日常，留一页诗。</h1>
+        <p>一周一首，从朗读、聆听到写下自己的感受，让阅读成为可以坚持的小习惯。</p>
+        <div class="page-meta"><span>共读计划 · 轻量开始</span><span>适合个人与班级活动</span></div>
+      </div>
+    </section>
+    <section class="content-section">
+      <div class="wrap reading-grid">
+        <div class="reading-copy">
+          <p class="kicker">WEEKLY READING PATH</p>
+          <h2>七日共读，慢慢入诗</h2>
+          <p>不求一口气读完许多，只给一首诗七次相遇。可以独自完成，也可以把每天的发现带到课堂或读书会里分享。</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>日程</th><th>共读动作</th><th>留下一点什么</th></tr></thead>
+              <tbody>
+                <tr><td>第 1 天</td><td>通读全诗两遍</td><td>圈出第一眼喜欢的字</td></tr>
+                <tr><td>第 2 天</td><td>查作者与创作背景</td><td>记下一条新发现</td></tr>
+                <tr><td>第 3 天</td><td>读意象与声音</td><td>画一幅心里的小景</td></tr>
+                <tr><td>第 4 天</td><td>尝试有节奏地朗读</td><td>标注停顿与重音</td></tr>
+                <tr><td>第 5 天</td><td>联系自己的生活</td><td>写下一个相似时刻</td></tr>
+                <tr><td>第 6 天</td><td>与朋友交换理解</td><td>记录一个不同观点</td></tr>
+                <tr><td>第 7 天</td><td>再读全诗并回望</td><td>写一句自己的诗笺</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <form class="form-panel" id="poem-form">
+            <h3>写下你的诗笺</h3>
+            <label class="field">你的称呼<input name="name" type="text" autocomplete="name" placeholder="例如：清风" required></label>
+            <label class="field">今天读到<input name="poem" type="text" list="poem-options" placeholder="选择或输入诗名" required><datalist id="poem-options"><option value="《春晓》"><option value="《望庐山瀑布》"><option value="《登鹳雀楼》"><option value="《过故人庄》"><option value="《静夜思》"><option value="《凉州词》"><option value="《水调歌头·明月几时有》"><option value="《如梦令·常记溪亭日暮》"><option value="《春夜喜雨》"><option value="《绝句》"><option value="《望月怀远》"><option value="《黄鹤楼》"><option value="《送元二使安西》"><option value="《鹿柴》"><option value="《声声慢·寻寻觅觅》"><option value="《江城子·密州出猎》"><option value="《西江月·夜行黄沙道中》"><option value="《青玉案·元夕》"><option value="《天净沙·秋思》"><option value="《山坡羊·潼关怀古》"><option value="《桃花庵歌》"><option value="《石灰吟》"></datalist></label>
+            <label class="field field-wide">留一句感受<textarea name="note" placeholder="哪一个字、哪一幅景让你停留？" required></textarea></label>
+            <button class="submit-button" type="submit">收好这页诗笺 <span aria-hidden="true">→</span></button>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+          <section class="poem-box" id="poem-box" aria-labelledby="poem-box-title">
+            <div class="poem-box-heading">
+              <div><p class="kicker">YOUR POETRY NOTES</p><h2 id="poem-box-title">诗笺箱 <span id="poem-box-count">0</span></h2></div>
+              <button class="text-button" id="clear-notes" type="button" disabled>清空诗笺</button>
+            </div>
+            <p class="poem-box-caption">诗笺只保存在当前浏览器中。清除浏览器数据后，本机记录也会一并清除。</p>
+            <div class="box-controls">
+              <label class="box-search-label" for="note-search">查找诗笺</label>
+              <input id="note-search" type="search" placeholder="搜索诗名、称呼或感受">
+              <label class="box-sort-label" for="note-sort">排序</label>
+              <select id="note-sort"><option value="newest">最新优先</option><option value="oldest">最早优先</option></select>
+            </div>
+            <div class="poem-box-list" id="poem-box-list" aria-live="polite"></div>
+            <p class="box-empty" id="box-empty">还没有诗笺，写下今天读诗时的感受吧。</p>
+            <p class="box-no-results" id="box-no-results" hidden>没有找到匹配的诗笺。</p>
+          </section>
+          <dialog class="poem-dialog" id="poem-dialog" aria-labelledby="dialog-title">
+            <div class="dialog-inner">
+              <div class="dialog-heading"><p class="kicker">A NOTE TO KEEP</p><button class="dialog-close" id="dialog-close" type="button" aria-label="关闭诗笺详情">×</button></div>
+              <p class="dialog-meta" id="dialog-meta"></p>
+              <h2 id="dialog-title"></h2>
+              <p class="dialog-author" id="dialog-author"></p>
+              <p class="dialog-note" id="dialog-note"></p>
+              <div class="dialog-actions"><button class="delete-note-button" id="delete-current-note" type="button">删除这页诗笺</button><button class="control-button" id="dialog-done" type="button">收好</button></div>
+            </div>
+          </dialog>
+        </div>
+        <aside class="media-panel">
+          <p class="kicker">LISTEN & WATCH</p>
+          <h3>先听风，再读诗</h3>
+          <p>点击播放，听一段由浏览器即时生成的轻柔音阶；无需下载音频文件。</p>
+          <div class="audio-row">
+            <button class="control-button" id="audio-toggle" type="button" aria-pressed="false">播放音阶</button>
+            <audio id="poem-audio" controls aria-label="诗间原创轻柔音阶"></audio>
+          </div>
+          <h3>春日片刻</h3>
+          <p>一段花影短片，配合《春晓》感受春意与光线。</p>
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline poster="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=960&amp;q=80">
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+              您的浏览器暂不支持视频播放。
+            </video>
+          </div>
+          <p class="media-credit">视频示例素材：MDN CC0 花朵短片；需联网播放。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">诗间 · 一页一山河</div><p class="footer-copy">让古典诗词回到生活，也走向更多读者。</p></div>
+      <div class="footer-contact"><span>制作：诗间校园创作组（课程实践项目）</span><a href="mailto:shijian.poetry@example.com">联系邮箱：shijian.poetry@example.com（演示地址）</a><span>© 2026 诗间 · 传统文化共读计划</span></div>
+    </div>
+  </footer>
+</body>
+</html>

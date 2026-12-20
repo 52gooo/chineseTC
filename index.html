@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="诗间，以古典诗词为舟，在一页之间读见山河、四时与日常。">
+	<title>诗间｜一页一山河</title>
+	<link rel="stylesheet" href="css/style.css">
+	<script src="js/poems-data.js" defer></script>
+	<script src="js/main.js" defer></script>
+</head>
+<body>
+	<a class="skip-link" href="#main">跳到正文</a>
+	<header class="site-header">
+		<div class="wrap header-inner">
+			<a class="brand" href="index.html"><span class="brand-mark">诗</span><span>诗间<small>一页一山河</small></span></a>
+			<nav class="main-nav" aria-label="主导航">
+				<a href="index.html" aria-current="page">首页</a><a href="poems.html">诗词赏析</a><a href="reading.html">诗笺与共读</a>
+			</nav>
+			<span class="nav-note">以诗为舟，抵达日常</span>
+		</div>
+	</header>
+	<nav class="poetry-browser" aria-label="诗词分类导航">
+		<div class="wrap browser-inner">
+			<div class="browser-row">
+				<span class="browser-label">朝代</span>
+				<div class="browser-options" role="group" aria-label="按朝代筛选">
+					<button class="filter-chip is-active" type="button" data-dynasty-filter="all" aria-pressed="true">全部</button>
+					<button class="filter-chip" type="button" data-dynasty-filter="tang" aria-pressed="false">唐代</button>
+					<button class="filter-chip" type="button" data-dynasty-filter="song" aria-pressed="false">宋代</button>
+					<button class="filter-chip" type="button" data-dynasty-filter="yuan" aria-pressed="false">元代</button>
+					<button class="filter-chip" type="button" data-dynasty-filter="ming" aria-pressed="false">明代</button>
+				</div>
+			</div>
+			<div class="browser-row">
+				<span class="browser-label">诗人</span>
+				<div class="browser-options" role="group" aria-label="按诗人筛选">
+					<button class="filter-chip is-active" type="button" data-author-filter="all" aria-pressed="true">全部</button>
+					<button class="filter-chip" type="button" data-author-filter="meng" data-poet-dynasty="tang" aria-pressed="false">孟浩然</button>
+					<button class="filter-chip" type="button" data-author-filter="li-bai" data-poet-dynasty="tang" aria-pressed="false">李白</button>
+					<button class="filter-chip" type="button" data-author-filter="wang" data-poet-dynasty="tang" aria-pressed="false">王之涣</button>
+					<button class="filter-chip" type="button" data-author-filter="du" data-poet-dynasty="tang" aria-pressed="false">杜甫</button>
+					<button class="filter-chip" type="button" data-author-filter="zhang-jiuling" data-poet-dynasty="tang" aria-pressed="false">张九龄</button>
+					<button class="filter-chip" type="button" data-author-filter="cui-hao" data-poet-dynasty="tang" aria-pressed="false">崔颢</button>
+					<button class="filter-chip" type="button" data-author-filter="wang-wei" data-poet-dynasty="tang" aria-pressed="false">王维</button>
+					<button class="filter-chip" type="button" data-author-filter="su" data-poet-dynasty="song" aria-pressed="false">苏轼</button>
+					<button class="filter-chip" type="button" data-author-filter="li-qingzhao" data-poet-dynasty="song" aria-pressed="false">李清照</button>
+					<button class="filter-chip" type="button" data-author-filter="xin-qiji" data-poet-dynasty="song" aria-pressed="false">辛弃疾</button>
+					<button class="filter-chip" type="button" data-author-filter="ma-zhiyuan" data-poet-dynasty="yuan" aria-pressed="false">马致远</button>
+					<button class="filter-chip" type="button" data-author-filter="zhang-yanghao" data-poet-dynasty="yuan" aria-pressed="false">张养浩</button>
+					<button class="filter-chip" type="button" data-author-filter="tang-yin" data-poet-dynasty="ming" aria-pressed="false">唐寅</button>
+					<button class="filter-chip" type="button" data-author-filter="yu-qian" data-poet-dynasty="ming" aria-pressed="false">于谦</button>
+				</div>
+			</div>
+			<div class="browser-row">
+				<span class="browser-label">题材</span>
+				<div class="browser-options" role="group" aria-label="按题材筛选">
+					<button class="filter-chip is-active" type="button" data-category-filter="all" aria-pressed="true">全部</button>
+					<button class="filter-chip" type="button" data-category-filter="spring" aria-pressed="false">春日</button>
+					<button class="filter-chip" type="button" data-category-filter="landscape" aria-pressed="false">山水</button>
+					<button class="filter-chip" type="button" data-category-filter="moon" aria-pressed="false">月夜</button>
+					<button class="filter-chip" type="button" data-category-filter="travel" aria-pressed="false">行旅</button>
+					<button class="filter-chip" type="button" data-category-filter="frontier" aria-pressed="false">边塞</button>
+					<button class="filter-chip" type="button" data-category-filter="farewell" aria-pressed="false">送别</button>
+					<button class="filter-chip" type="button" data-category-filter="pastoral" aria-pressed="false">田园</button>
+					<button class="filter-chip" type="button" data-category-filter="bold" aria-pressed="false">豪放</button>
+					<button class="filter-chip" type="button" data-category-filter="object" aria-pressed="false">咏物</button>
+					<button class="filter-chip" type="button" data-category-filter="nostalgia" aria-pressed="false">怀古与乡愁</button>
+					<button class="filter-chip" type="button" data-category-filter="festival" aria-pressed="false">节令</button>
+					<button class="filter-chip" type="button" data-category-filter="history" aria-pressed="false">怀古</button>
+				</div>
+			</div>
+		</div>
+	</nav>
+	<section class="selection-results" id="selection-results" aria-labelledby="poem-results-title" hidden>
+		<div class="wrap selection-results-inner">
+			<p class="poem-results-title" id="poem-results-title" aria-live="polite"></p>
+			<div class="selected-poem-grid" id="selected-poems"></div>
+			<p class="poem-empty" id="poem-empty" hidden>暂未找到符合条件的诗作，请更换筛选项。</p>
+		</div>
+	</section>
+	<main id="main">
+		<section class="home-hero">
+			<img class="hero-image" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="晨雾笼罩层叠山峦，远处山峰隐入云间">
+			<div class="hero-content">
+				<p class="eyebrow">CLASSICAL POETRY · LIVING CULTURE</p>
+				<h1>诗间，<br><span>一页一山河。</span></h1>
+				<p class="hero-copy">从一行诗出发，遇见四时风物、古人心事，也重新看见身边的日常。</p>
+				<a class="text-link" href="poems.html">翻开今日诗页 <span aria-hidden="true">→</span></a>
+			</div>
+			<span class="hero-caption">山水影像 · Unsplash</span>
+		</section>
+
+		<section class="section">
+			<div class="wrap">
+				<div class="section-heading">
+					<div><p class="kicker">TODAY'S POEM · 01</p><h2>晨起，听见春天</h2></div>
+					<p>从最熟悉的诗句开始，循着声音与意象，读一读古人如何收藏一场春雨。</p>
+				</div>
+				<div class="feature">
+					<div class="feature-poem">
+						<p class="kicker">孟浩然 · 唐</p>
+						<h2>《春晓》</h2>
+						<p class="poem-lines">春眠不觉晓，处处闻啼鸟。<br>夜来风雨声，花落知多少。</p>
+						<p class="poem-note">醒来时，春光已经来到窗前。诗人没有急着描画落花，只用一声轻问，把惜春的心意留给读者。</p>
+						<a class="text-link" href="poems.html#spring-dawn" style="color:var(--vermilion)">读完整赏析 <span aria-hidden="true">→</span></a>
+					</div>
+					<div class="feature-art">
+						<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="春日枝头盛开的淡色花朵">
+						<span class="art-stamp" aria-hidden="true">春</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" style="padding-top:0">
+			<div class="wrap">
+				<div class="section-heading">
+					<div><p class="kicker">A POETRY WALK</p><h2>沿着诗句，慢慢走</h2></div>
+					<div class="carousel-actions">
+						<a class="text-link" href="poems.html" style="color:var(--vermilion)">查看全部赏析 <span aria-hidden="true">→</span></a>
+					</div>
+				</div>
+				<p class="carousel-caption" id="carousel-caption">精选诗作</p>
+				<div class="poem-carousel" aria-label="独立诗词轮播">
+					<div class="poem-track" id="poem-track">
+						<div class="poem-grid" id="poem-grid">
+					<a class="poem-card" data-dynasty="tang" data-author="meng" data-category="spring" href="poems.html#spring-dawn">
+						<div class="card-top"><span>唐 · 四时</span><span class="card-mark">一</span></div>
+						<div><h3>春晓</h3><p>从鸟鸣与夜雨之间，读一场轻轻的惜春。</p></div>
+						<div class="card-bottom"><span>孟浩然</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="li-bai" data-category="landscape" href="poems.html#mountain-spring">
+						<div class="card-top"><span>唐 · 山水</span><span class="card-mark">二</span></div>
+						<div><h3>望庐山瀑布</h3><p>跟随李白的想象，看飞瀑化作天河。</p></div>
+						<div class="card-bottom"><span>李白</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="wang" data-category="travel" href="poems.html#climbing-high">
+						<div class="card-top"><span>唐 · 行旅</span><span class="card-mark">三</span></div>
+						<div><h3>登鹳雀楼</h3><p>再上一层楼，让目光与心意都走得更远。</p></div>
+						<div class="card-bottom"><span>王之涣</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="meng" data-category="travel" href="poems.html#old-friend">
+						<div class="card-top"><span>唐 · 田园</span><span class="card-mark">四</span></div>
+						<div><h3>过故人庄</h3><p>绿树青山之间，一场故友相聚的闲适。</p></div>
+						<div class="card-bottom"><span>孟浩然</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="li-bai" data-category="moon" href="poems.html#quiet-night">
+						<div class="card-top"><span>唐 · 明月</span><span class="card-mark">五</span></div>
+						<div><h3>静夜思</h3><p>一轮月光，照见故乡与游子的心事。</p></div>
+						<div class="card-bottom"><span>李白</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="wang" data-category="frontier" href="poems.html#frontier-song">
+						<div class="card-top"><span>唐 · 边塞</span><span class="card-mark">六</span></div>
+						<div><h3>凉州词</h3><p>黄河、孤城与羌笛，写尽边地苍茫。</p></div>
+						<div class="card-bottom"><span>王之涣</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="song" data-author="su" data-category="moon" href="poems.html#water-tune">
+						<div class="card-top"><span>宋 · 明月</span><span class="card-mark">七</span></div>
+						<div><h3>水调歌头</h3><p>举杯问月，在离合之间寄出祝愿。</p></div>
+						<div class="card-bottom"><span>苏轼</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="song" data-author="li-qingzhao" data-category="spring" href="poems.html#dream-order">
+						<div class="card-top"><span>宋 · 春日</span><span class="card-mark">八</span></div>
+						<div><h3>如梦令</h3><p>溪亭日暮，惊起一滩鸥鹭的鲜活春游。</p></div>
+						<div class="card-bottom"><span>李清照</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="du" data-category="spring" href="poems.html#spring-rain">
+						<div class="card-top"><span>唐 · 春雨</span><span class="card-mark">九</span></div>
+						<div><h3>春夜喜雨</h3><p>好雨知时节，在无声处滋养一城春色。</p></div>
+						<div class="card-bottom"><span>杜甫</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="du" data-category="landscape" href="poems.html#quatrain">
+						<div class="card-top"><span>唐 · 山水</span><span class="card-mark">十</span></div>
+						<div><h3>绝句</h3><p>窗含西岭千秋雪，门泊东吴万里船。</p></div>
+						<div class="card-bottom"><span>杜甫</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="zhang-jiuling" data-category="moon" href="poems.html#looking-moon">
+						<div class="card-top"><span>唐 · 月夜</span><span class="card-mark">十一</span></div>
+						<div><h3>望月怀远</h3><p>海上生明月，天涯共此时。</p></div>
+						<div class="card-bottom"><span>张九龄</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="cui-hao" data-category="travel" href="poems.html#yellow-crane">
+						<div class="card-top"><span>唐 · 登临</span><span class="card-mark">十二</span></div>
+						<div><h3>黄鹤楼</h3><p>登楼远望，千年乡愁随白云悠然流去。</p></div>
+						<div class="card-bottom"><span>崔颢</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="wang-wei" data-category="farewell" href="poems.html#farewell-yuan">
+						<div class="card-top"><span>唐 · 送别</span><span class="card-mark">十三</span></div>
+						<div><h3>送元二使安西</h3><p>一杯清酒，送友人走过阳关的晨雨。</p></div>
+						<div class="card-bottom"><span>王维</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="tang" data-author="wang-wei" data-category="landscape" href="poems.html#deer-enclosure">
+						<div class="card-top"><span>唐 · 山居</span><span class="card-mark">十四</span></div>
+						<div><h3>鹿柴</h3><p>空山不见人，返景入深林。</p></div>
+						<div class="card-bottom"><span>王维</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="song" data-author="li-qingzhao" data-category="nostalgia" href="poems.html#slow-voice">
+						<div class="card-top"><span>宋 · 离愁</span><span class="card-mark">十五</span></div>
+						<div><h3>声声慢</h3><p>寻寻觅觅，写尽秋日里层层叠叠的愁绪。</p></div>
+						<div class="card-bottom"><span>李清照</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="song" data-author="su" data-category="bold" href="poems.html#hunting-jiangcheng">
+						<div class="card-top"><span>宋 · 豪放</span><span class="card-mark">十六</span></div>
+						<div><h3>江城子·密州出猎</h3><p>老夫聊发少年狂，写一场旷达豪迈的出猎。</p></div>
+						<div class="card-bottom"><span>苏轼</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="song" data-author="xin-qiji" data-category="pastoral" href="poems.html#xijiang-moon">
+						<div class="card-top"><span>宋 · 田野夜行</span><span class="card-mark">十七</span></div>
+						<div><h3>西江月·夜行黄沙道中</h3><p>稻花香里说丰年，夏夜乡野清新可亲。</p></div>
+						<div class="card-bottom"><span>辛弃疾</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="song" data-author="xin-qiji" data-category="festival" href="poems.html#qingyu-case">
+						<div class="card-top"><span>宋 · 元夕</span><span class="card-mark">十八</span></div>
+						<div><h3>青玉案·元夕</h3><p>灯火阑珊处，遇见人群之外的清明身影。</p></div>
+						<div class="card-bottom"><span>辛弃疾</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="yuan" data-author="ma-zhiyuan" data-category="travel" href="poems.html#autumn-thoughts">
+						<div class="card-top"><span>元 · 秋思</span><span class="card-mark">十九</span></div>
+						<div><h3>天净沙·秋思</h3><p>小桥流水与古道西风，勾勒天涯旅人的暮色。</p></div>
+						<div class="card-bottom"><span>马致远</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="yuan" data-author="zhang-yanghao" data-category="history" href="poems.html#tongguan">
+						<div class="card-top"><span>元 · 怀古</span><span class="card-mark">二十</span></div>
+						<div><h3>山坡羊·潼关怀古</h3><p>兴，百姓苦；亡，百姓苦。把目光投向民生。</p></div>
+						<div class="card-bottom"><span>张养浩</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="ming" data-author="tang-yin" data-category="pastoral" href="poems.html#peach-blossom">
+						<div class="card-top"><span>明 · 闲居</span><span class="card-mark">二十一</span></div>
+						<div><h3>桃花庵歌</h3><p>花间一壶酒，自在地选择心中的生活。</p></div>
+						<div class="card-bottom"><span>唐寅</span><span>走近诗句 →</span></div>
+					</a>
+					<a class="poem-card" data-dynasty="ming" data-author="yu-qian" data-category="object" href="poems.html#lime-chant">
+						<div class="card-top"><span>明 · 咏物</span><span class="card-mark">二十二</span></div>
+						<div><h3>石灰吟</h3><p>粉骨碎身浑不怕，留下清白在人间。</p></div>
+						<div class="card-bottom"><span>于谦</span><span>走近诗句 →</span></div>
+					</a>
+						</div>
+						<div class="poem-grid" id="poem-grid-copy" aria-hidden="true"></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="quote-band">
+			<blockquote>“欲穷千里目，更上一层楼。”<cite>王之涣《登鹳雀楼》 · 以开阔之心，读今日之景</cite></blockquote>
+		</section>
+		<section class="section">
+			<div class="wrap section-heading">
+				<div><p class="kicker">READ TOGETHER</p><h2>把读诗，变成日常</h2></div>
+				<p>一份七日共读计划、一页随手诗笺，让古典诗词从课本走进生活。<a href="reading.html" style="color:var(--vermilion)">现在开始 →</a></p>
+			</div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="wrap footer-inner">
+			<div><div class="footer-brand">诗间 · 一页一山河</div><p class="footer-copy">让古典诗词回到生活，也走向更多读者。</p></div>
+			<div class="footer-contact"><span>制作：诗间校园创作组</span><a href="mailto:shijian.poetry@example.com">作者：计科18李洪良</a><span>© 2026 诗间 · 传统文化共读计划</span></div>
+		</div>
+	</footer>
+</body>
+</html>
